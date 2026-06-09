@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dashboard theme tokens */
+@theme inline {
+  --color-dashboard-bg: #0a0e1a;
+  --color-dashboard-card: #111827;
+  --color-dashboard-border: #1e293b;
+  --color-dashboard-accent: #3b82f6;
+  --color-dashboard-success: #10b981;
+  --color-dashboard-warning: #f59e0b;
+  --color-dashboard-text: #e2e8f0;
+  --color-dashboard-muted: #94a3b8;
+  --color-dashboard-code: #0d1117;
+
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-dashboard-bg);
+  color: var(--color-dashboard-text);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+/* Selection color */
+::selection {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Flow-right animation for pipeline / architecture connections */
+@keyframes flow-right {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.animate-flow-right {
+  animation: flow-right 3s linear infinite;
+}
